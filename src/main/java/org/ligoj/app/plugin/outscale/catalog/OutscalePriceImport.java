@@ -641,17 +641,17 @@ public class OutscalePriceImport extends AbstractImportCatalogResource {
 			// See
 			// https://wiki.outscale.net/display/FR/Types+d%27instances#Typesd'instances-ProcessorFamiliesG%C3%A9n%C3%A9rationsdeprocesseuretfamillesdeprocesseurcorrespondantes
 			switch (gen) {
-			case 2 -> t.setProcessor("Intel Xeon Skylake");
-			case 3 -> t.setProcessor("Intel Xeon Haswell");
-			case 4 -> t.setProcessor("Intel Xeon Broadwell");
-			case 5 -> t.setProcessor("Intel Xeon Skylake");
+				case 2 -> t.setProcessor("Intel Xeon Skylake");
+				case 3 -> t.setProcessor("Intel Xeon Haswell");
+				case 4 -> t.setProcessor("Intel Xeon Broadwell");
+				case 5 -> t.setProcessor("Intel Xeon Kaby Lake");
 			}
 
 			// Rating CPU
 			switch (opt) {
-			case "medium" -> t.setCpuRate(getRate(Rate.MEDIUM, gen, Rate.WORST));
-			case "high" -> t.setCpuRate(getRate(Rate.GOOD, gen, Rate.LOW));
-			case "highest" -> t.setCpuRate(getRate(Rate.BEST, gen, Rate.MEDIUM));
+				case "medium" -> t.setCpuRate(getRate(Rate.MEDIUM, gen, Rate.WORST));
+				case "high" -> t.setCpuRate(getRate(Rate.GOOD, gen, Rate.LOW));
+				case "highest" -> t.setCpuRate(getRate(Rate.BEST, gen, Rate.MEDIUM));
 			}
 
 			// Rating RAM
