@@ -589,6 +589,7 @@ public class OutscalePriceImport extends AbstractImportCatalogResource {
 			price.setType(type);
 			price.setIncrementCpu(Objects.requireNonNullElse(csvpPrice.getIncrementCpu(), 1d));
 			price.setMinCpu((double) csvpPrice.getMinCpu());
+			price.setIncrementRam(1d); // The RAM is priced per GiB
 			price.setPeriod(term.getPeriod());
 			price.setSoftware(csvpPrice.getSoftware());
 		}
